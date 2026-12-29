@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09070f" />
+  <title>Violet — личные финансы</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=17" />
+</head>
+<body data-theme="purple">
+  <div class="app-shell">
+    <header class="topbar">
+      <div><div class="eyebrow">ЛИЧНЫЕ ФИНАНСЫ</div><h1 id="pageTitle">Счета</h1></div>
+    </header>
+    <main id="view" class="view"><div class="startup-screen"><strong>Violet Finance</strong><span>Загрузка приложения…</span></div></main>
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-item active" data-tab="accounts" aria-label="Счета">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 9h17M7 14h4"/></svg><small>Счета</small>
+      </button>
+      <button class="nav-item" data-tab="overview" aria-label="Обзор">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/></svg><small>Обзор</small>
+      </button>
+      <button class="nav-item" data-tab="history" aria-label="История">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7v5h5M4.8 11a7.5 7.5 0 1 1 .8 5.2M12 7v5l3 2"/></svg><small>История</small>
+      </button>
+      <button class="nav-item" data-tab="settings" aria-label="Настройки">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v2m0 13v2m8.5-8.5h-2m-13 0h-2m14.01-6.01-1.42 1.42M7.91 16.09l-1.42 1.42m11.02 0-1.42-1.42M7.91 7.91 6.49 6.49"/><circle cx="12" cy="12" r="4.2"/></svg><small>Настройки</small>
+      </button>
+    </nav>
+    <button class="fab" id="quickAdd" aria-label="Добавить расход, доход или перевод"><span>+</span></button>
+  </div>
+  <dialog id="modal" class="modal"><div id="modalContent"></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js?v=17" defer></script>
+  <script>
+    // Prevent pinch and double-tap zoom in iOS Safari and other touch browsers.
+    ['gesturestart','gesturechange','gestureend'].forEach(type => document.addEventListener(type, event => event.preventDefault(), {passive:false}));
+    document.addEventListener('dblclick', event => event.preventDefault(), {passive:false});
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', event => { const now = Date.now(); if (now - lastTouchEnd <= 300) event.preventDefault(); lastTouchEnd = now; }, {passive:false});
+  </script>
+  <script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=17').catch(()=>{}));}</script>
+</body>
+</html>
